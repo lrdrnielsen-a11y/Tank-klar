@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "opdateret": "2026-11-28T13:15+01:00",
+  "opdateret": "2026-11-28T15:15+01:00",
   "idag": "2026-11-28",
   "imorgen": "2026-11-29",
   "braendstof": {
@@ -93,10 +93,10 @@
     },
     {
       "navn": "Go'on",
-      "benzin": 15.59,
-      "diesel": 17.39,
-      "benzin_imorgen": 15.61,
-      "diesel_imorgen": 17.33
+      "benzin": 15.6,
+      "diesel": 17.4,
+      "benzin_imorgen": 15.62,
+      "diesel_imorgen": 17.34
     },
     {
       "navn": "Uno-X",
