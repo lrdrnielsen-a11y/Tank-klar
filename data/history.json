@@ -491,13 +491,13 @@
     "benzin": 15.59,
     "diesel": 17.39,
     "kost_benzin": 4.444,
-    "kost_diesel": 6.7344,
-    "kost_brent": 4.1281,
+    "kost_diesel": 6.7748,
+    "kost_brent": 4.1186,
     "model_a_benzin": 15.62,
     "model_b_benzin": 15.64,
-    "model_a_diesel": 17.37,
+    "model_a_diesel": 17.39,
     "model_b_diesel": 17.46,
     "prognose_benzin": 15.62,
-    "prognose_diesel": 17.37
+    "prognose_diesel": 17.39
   }
 ]
