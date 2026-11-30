@@ -490,14 +490,14 @@
     "el_DK2": null,
     "benzin": 15.59,
     "diesel": 17.39,
-    "kost_benzin": 4.5079,
-    "kost_diesel": 6.7983,
-    "kost_brent": 4.1493,
-    "model_a_benzin": 15.64,
+    "kost_benzin": 4.4657,
+    "kost_diesel": 6.7184,
+    "kost_brent": 4.1385,
+    "model_a_benzin": 15.63,
     "model_b_benzin": 15.64,
-    "model_a_diesel": 17.4,
-    "model_b_diesel": 17.47,
-    "prognose_benzin": 15.64,
-    "prognose_diesel": 17.4
+    "model_a_diesel": 17.36,
+    "model_b_diesel": 17.46,
+    "prognose_benzin": 15.63,
+    "prognose_diesel": 17.36
   }
 ]
