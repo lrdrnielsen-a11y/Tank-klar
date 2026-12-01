@@ -266,6 +266,16 @@ svg.graf { width: 100%; height: auto; display: block; overflow: visible; }
 .bil-chip[aria-pressed="true"]::after { content: "✎ ret"; font-size: 11px; opacity: .6; margin-top: 2px; }
 .bil-chip.ny { justify-content: center; color: var(--muted); border-style: dashed; font-weight: 600; }
 
+.md-stak { width: 100%; max-width: 46px; display: flex; flex-direction: column-reverse; border-radius: 8px 8px 3px 3px; overflow: hidden; }
+.md-stak i { display: block; min-height: 2px; }
+.md-forklaring { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); margin: 4px 0 6px; }
+.md-forklaring i, .bil-prik { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.md-titel { font-size: 18px; margin: 26px 0 6px; }
+.bil-chip.alle[aria-pressed="true"]::after { content: none; }
+.md-del { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 3px; font-size: 13px; color: var(--muted); }
+.md-del i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+@media (max-width: 420px) { .resultat-tal { grid-template-columns: 1fr 1fr; } .resultat-tal .ialt { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 10px; flex-direction: row; align-items: baseline; gap: 8px; } }
+
 /* ugedag */
 .ug-række { display: grid; grid-template-columns: 44px 1fr 74px; gap: 12px; align-items: center; padding: 6px 0; }
 .ug-række .dag { font-weight: 500; }
@@ -309,6 +319,22 @@ svg.graf { width: 100%; height: auto; display: block; overflow: visible; }
 .afgift-besked p { margin: 6px 0 0; color: var(--muted); }
 .afgift-ikon { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #fff; background: var(--vent); }
 .afgift-besked.op .afgift-ikon { background: var(--tank); }
+
+.install-banner { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1.5px solid var(--orange); border-radius: 22px; padding: 18px; }
+.install-ikon img { width: 52px; height: 52px; border-radius: 14px; display: block; }
+.install-tekst b { font-family: var(--head); font-stretch: 108%; font-size: 18px; }
+.install-tekst p { margin: 4px 0 12px; color: var(--muted); font-size: 15px; }
+.install-knapper { display: flex; gap: 8px; flex-wrap: wrap; }
+.trin { list-style: none; counter-reset: trin; padding: 0; margin: 8px 0 12px; }
+.trin li { counter-increment: trin; position: relative; padding: 12px 0 12px 44px; border-bottom: 1px solid var(--line); line-height: 1.55; }
+.trin li:last-child { border-bottom: 0; }
+.trin li::before { content: counter(trin); position: absolute; left: 0; top: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px; }
+.trin-ik { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--soft); vertical-align: -8px; margin: 0 2px; }
+.trin-ik svg { width: 18px; height: 18px; color: #0A84FF; }
+.trin-hjælp { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
+.install-intro { color: var(--muted); margin: 6px 0; }
+.install-qr { width: 220px; max-width: 70%; margin: 6px auto 12px; padding: 10px; background: #fff; border-radius: 18px; }
+.install-qr svg { display: block; width: 100%; height: auto; }
 
 /* faneblade i bunden */
 .bundmenu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -540,7 +566,7 @@ dialog ol { padding-left: 20px; margin: 0 0 18px; } dialog li { margin-bottom: 8
 
 <dialog id="installDlg">
   <form method="dialog">
-    <h2>Læg Tank klar på telefonen</h2>
+    <h2 id="installTitel">Læg Tank klar på telefonen</h2>
     <div id="installTekst"></div>
     <div class="knapper"><button class="knap primær" value="ok">Forstået</button></div>
   </form>
@@ -839,6 +865,7 @@ function præcision(b) {
   for (let i = 1; i < historik.length; i++) {
     const f = historik[i - 1], n = historik[i], p = f["prognose_" + b];
     if (n.dato === idagDato && n.endelig === false) continue;   // dagens pris er ikke endelig før kl. 11:15
+    if ((data.afgiftsdatoer || ["2026-12-01"]).includes(n.dato)) continue;   // afgiftsændringer er ikke prognosens fejl
     if (p == null || n[b] == null || f[b] == null) continue;
     const forv = Math.sign(Math.round((p - f[b]) * 100)), fakt = Math.sign(Math.round((n[b] - f[b]) * 100));
     m.push({ vist: p, faktisk: n[b], fejl: Math.abs(p - n[b]), ret: forv === fakt });
@@ -1247,9 +1274,11 @@ function sikrBiler() {   // første gang: lav biler ud fra det, man har valgt, o
   if (ændret) gemL("dagbog", JSON.stringify(d));
   return b;
 }
+function visAlle() { return hentL("aktivBil") === "alle" && biler().length > 1; }
 function bilValg() {
-  const b = biler(), a = aktivBil();
-  return `<div class="bil-valg">${b.map(x => `<button type="button" class="bil-chip" data-bil="${esc(x.id)}" aria-pressed="${x.id === a.id}">
+  const b = biler(), a = aktivBil(), alle = visAlle();
+  return `<div class="bil-valg">${b.length > 1 ? `<button type="button" class="bil-chip alle" data-bil="alle" aria-pressed="${alle}">
+      <span class="bil-navn">Alle biler</span><span class="bil-type">${b.length} biler samlet</span></button>` : ""}${b.map(x => `<button type="button" class="bil-chip" data-bil="${esc(x.id)}" aria-pressed="${!alle && x.id === a.id}">
       <span class="bil-navn">${esc(x.navn)}</span><span class="bil-type">${BRÆNDSTOF[x.b]}</span></button>`).join("")}
     <button type="button" class="bil-chip ny" data-act="ny-bil">+ Tilføj bil</button></div>`;
 }
@@ -1311,8 +1340,66 @@ function månedKort(d, elT) {
     <table class="db-liste md-liste"><tbody>${liste}</tbody></table>
   </div></section>`;
 }
+const BILFARVER = ["var(--orange)", "var(--ink)", "var(--vent)", "#8B5CF6", "#D9A400"];
+function alleBilerKort() {
+  const bl = biler(), farve = id => BILFARVER[Math.max(0, bl.findIndex(x => x.id === id)) % BILFARVER.length];
+  const navnPå = id => (bl.find(x => x.id === id) || {}).navn || "?";
+  const d = dagbog().filter(t => bl.some(x => x.id === t.bilId)).sort((a, b) => a.dato.localeCompare(b.dato));
+  const knap = `<button type="button" class="knap primær bred" data-act="tankning">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Registrér tankning eller opladning</button>`;
+  if (!d.length) return `<section>${bilValg()}<div class="kort"><h2>Alle biler</h2><p class="under">Her ser du forbrug og besparelser for alle dine biler samlet, når du har registreret tankninger.</p>${knap}</div></section>`;
+  const nu = new Date(), mdr = `${nu.getFullYear()}-${String(nu.getMonth() + 1).padStart(2, "0")}`, md = nu.toLocaleDateString("da-DK", { month: "long" });
+  const iMdr = d.filter(t => t.dato.startsWith(mdr)), beløb = t => t.liter * t.pris;
+  const prBil = bl.map(x => ({ ...x, kr: iMdr.filter(t => t.bilId === x.id).reduce((s, t) => s + beløb(t), 0) }));
+  const g = d.map(dagGevinst).filter(Boolean), timing = g.reduce((s, x) => s + x.kr, 0);
+  const sp = g.filter(x => x.kr > 0).reduce((s, x) => s + x.kr, 0), ek = Math.abs(g.filter(x => x.kr < 0).reduce((s, x) => s + x.kr, 0));
+  const resultat = g.length ? `<div class="resultat">
+      <div class="resultat-top"><b>Resultat for alle biler</b><span>${g.length} tankning${g.length === 1 ? "" : "er"}</span></div>
+      <div class="resultat-tal">
+        <div><span class="e">Sparet</span><span class="mono" style="color:var(--green)">${kr(sp)} kr.</span></div>
+        <div><span class="e">Kostet ekstra</span><span class="mono" style="color:var(--red)">${kr(ek)} kr.</span></div>
+        <div class="ialt"><span class="e">I alt</span><span class="mono" style="color:${timing >= 0 ? "var(--green)" : "var(--red)"}">${timing >= 0 ? "" : "−"}${kr(Math.abs(timing))} kr.</span><span class="l">${timing >= 0 ? "sparet" : "ekstra"}</span></div>
+      </div><p class="l">I forhold til hvis du havde tanket dagen før – ud fra landsprisen begge dage.</p></div>` : "";
+  // forbrug pr. måned, delt op efter bil
+  const m = {};
+  d.forEach(t => { const k = t.dato.slice(0, 7); (m[k] ||= {}); m[k][t.bilId] = (m[k][t.bilId] || 0) + beløb(t); });
+  const måneder = []; for (let i = 11; i >= 0; i--) { const x = new Date(nu.getFullYear(), nu.getMonth() - i, 1); måneder.push(`${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`); }
+  const første = Object.keys(m).sort()[0], vist = måneder.filter(k => k >= første);
+  const total = k => Object.values(m[k] || {}).reduce((s, v) => s + v, 0), maks = Math.max(...vist.map(total), 1);
+  const navnMd = (k, o) => new Date(k + "-15T12:00:00").toLocaleDateString("da-DK", o);
+  const søjler = vist.map(k => `<div class="md-søjle" title="${esc(navnMd(k, { month: "long", year: "numeric" }))}: ${kr(total(k), 0)} kr.">
+      <span class="md-beløb">${total(k) ? kr(total(k), 0) : ""}</span>
+      <span class="md-område"><span class="md-stak" style="height:${Math.max(total(k) ? 4 : 1, total(k) / maks * 100)}%">${bl.map(x => (m[k] || {})[x.id] ? `<i style="flex:${m[k][x.id]};background:${farve(x.id)}"></i>` : "").join("")}</span></span>
+      <span class="md-navn">${esc(navnMd(k, { month: "short" }).replace(".", ""))}</span></div>`).join("");
+  const forklaring = `<div class="md-forklaring">${bl.map(x => `<span><i style="background:${farve(x.id)}"></i>${esc(x.navn)}</span>`).join("")}</div>`;
+  const liste = Object.keys(m).sort().reverse().map(k => `<tr><td>${esc(navnMd(k, { month: "long", year: "numeric" }))}
+      <div class="md-del">${bl.filter(x => (m[k] || {})[x.id]).map(x => `<span><i style="background:${farve(x.id)}"></i>${esc(x.navn)} ${kr(m[k][x.id], 0)} kr.</span>`).join("")}</div></td>
+      <td class="mono fed" style="text-align:right;vertical-align:top">${kr(total(k))} kr.</td></tr>`).join("");
+  const iÅr = Object.keys(m).filter(k => k.startsWith(String(nu.getFullYear()))).reduce((s, k) => s + total(k), 0);
+  const seneste = d.slice(-8).reverse().map(t => `<tr><td>${esc(dato(t.dato, { day: "numeric", month: "short" }))}</td>
+      <td><span class="bil-prik" style="background:${farve(t.bilId)}"></span>${esc(navnPå(t.bilId))}</td>
+      <td class="mono pl">${kr(t.liter, 1)} ${t.b === "el" ? "kWh" : "L"}</td><td class="mono fed" style="text-align:right">${kr(beløb(t))} kr.</td></tr>`).join("");
+  return `<section>${bilValg()}<div class="kort">
+    <h2>Alle biler <span style="color:var(--muted);font-weight:500">· samlet</span></h2>
+    <p class="under">Forbrug og besparelser for ${bl.map(x => esc(x.navn)).join(" og ")} lagt sammen.</p>
+    ${resultat}
+    <div class="db-tal">
+      <div><div class="e">Brugt i ${esc(md)}</div><div class="mono">${kr(prBil.reduce((s, x) => s + x.kr, 0), 0)} kr.</div><div class="l">${prBil.filter(x => x.kr).map(x => `${esc(x.navn)} ${kr(x.kr, 0)} kr.`).join(" · ") || "ingen endnu"}</div></div>
+      <div><div class="e">I alt i ${nu.getFullYear()}</div><div class="mono">${kr(iÅr, 0)} kr.</div><div class="l">${iMdr.length} tankning${iMdr.length === 1 ? "" : "er"} i ${esc(md)}</div></div>
+    </div>
+    ${knap}
+    <h3 class="md-titel">Forbrug pr. måned</h3>
+    ${forklaring}
+    <div class="md-graf" role="img" aria-label="Forbrug pr. måned for alle biler">${søjler}</div>
+    <table class="db-liste md-liste"><tbody>${liste}</tbody></table>
+    <h3 class="md-titel">Seneste tankninger</h3>
+    <table class="db-liste"><tbody>${seneste}</tbody></table>
+    <p class="l" style="margin-top:12px;color:var(--muted);font-size:13.5px">Vælg en bil øverst for at se dens egen log, km pr. liter og for at slette eller nulstille.</p>
+  </div></section>`;
+}
 function dagbogKort() {
   sikrBiler(); gemGevinster();
+  if (visAlle()) return alleBilerKort();
   const bil = aktivBil(), elT = bil.b === "el", alle = dagbog().slice().sort((a, b) => a.dato.localeCompare(b.dato));
   const d = alle.filter(t => t.bilId === bil.id);
   const enhed = elT ? "kWh" : "L", hvad = elT ? "opladning" : "tankning";
@@ -1595,7 +1682,7 @@ function opdaterMenu() {
 function visEl() {
   let html = "";
   if (data.demo) html += `<div class="demo" data-gruppe="nu">Dette er eksempeldata. De rigtige priser vises, når den første opdatering har kørt.</div>`;
-  html += `<div data-gruppe="nu">${elHelt() + elPrisKort() + elRådKort() + elSparKort()}</div>`
+  html += `<div data-gruppe="nu">${elHelt() + installBanner() + elPrisKort() + elRådKort() + elSparKort()}</div>`
     + `<div data-gruppe="stationer"><h1 class="fane-titel">Ladere</h1>${stationKort()}</div>`
     + `<div data-gruppe="log"><h1 class="fane-titel">Log</h1>${dagbogKort() + ugedagKort()}</div>`
     + `<div data-gruppe="mere"><h1 class="fane-titel">Mere</h1>${`<section>${grafKort()}</section>` + (data.el ? elKort() : "") + elOmKort() + feedbackKort()}`
@@ -1710,7 +1797,8 @@ function vis() {
     : ø0 >= 2 * u ? ["●●●", `Ret sikker – prognosen rammer typisk ±${u} øre ved siden af`]
     : ø0 >= u ? ["●●○", `Nogenlunde sikker – prognosen rammer typisk ±${u} øre ved siden af`]
     : ["●○○", `Usikker – ændringen er mindre end prognosens typiske afvigelse på ±${u} øre`];
-  html += `<div data-gruppe="nu"><div class="helt ${dom[0]}">
+  const fbØverst = browserInfo().inApp;   // i Facebook m.fl. er beskeden det vigtigste – vis den øverst
+  html += `<div data-gruppe="nu">${fbØverst ? installBanner() : ""}<div class="helt ${dom[0]}">
       <div class="helt-top"><div class="helt-etiket">${esc(NAVN[hoved])} · prognose for ${forældet() ? "i dag" : esc(dato(data.imorgen, { weekday: "long", day: "numeric", month: "short" }))}</div>
       <button type="button" class="del-knap" data-act="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Del</button></div>
       <h2 class="${dom[1].length > 10 ? "lang" : ""}">${dom[1]}</h2>
@@ -1722,6 +1810,7 @@ function vis() {
       ${forældetBesked()}
       ${delStatus ? `<div class="del-status">${esc(delStatus)}</div>` : ""}
     </div>
+    ${fbØverst ? "" : installBanner()}
     ${afgiftBesked()}
     ${mine().length > 1 ? `<div class="${gitter()}">${mine().map(prisKort).join("")}</div>`
       : (f => f ? `<div class="kort fav-kort">${f}</div>` : "")(favLinje(mine()[0]))}
@@ -1768,12 +1857,14 @@ document.getElementById("indhold").addEventListener("click", e => {
   if (act && act.dataset.act === "test") return sendTest();
   if (act && act.dataset.act === "alarm") { st.alarmVis = !st.alarmVis; return vis(); }
   if (act && act.dataset.act === "del") return del();
+  if (act && act.dataset.act === "installer") return installer();
+  if (act && act.dataset.act === "skjul-install") { gemL("installSkjult", String(Date.now())); return vis(); }
   if (act && act.dataset.act === "flyt") return flytNu();
   if (act && act.dataset.act === "luk-flyt") { flytBanner = ""; return vis(); }
   if (act && act.dataset.act === "ny-bil") return åbnBil(null);
   if (act && act.dataset.act === "ret-bil") return åbnBil(aktivBil().id);
   const bc = e.target.closest("[data-bil]");
-  if (bc) { if (bc.getAttribute("aria-pressed") === "true") return åbnBil(bc.dataset.bil); gemL("aktivBil", bc.dataset.bil); return vis(); }
+  if (bc) { if (bc.dataset.bil !== "alle" && bc.getAttribute("aria-pressed") === "true") return åbnBil(bc.dataset.bil); gemL("aktivBil", bc.dataset.bil); return vis(); }
   if (act && act.dataset.act === "nulstil-dagbog") {
     const bil = aktivBil();
     if (!confirm(`Vil du slette alle tankninger for "${bil.navn}" og starte forfra med det sparede beløb?\n\nDine andre biler bliver ikke rørt. Det kan ikke fortrydes.`)) return;
@@ -1907,7 +1998,7 @@ dbDlg.addEventListener("close", () => {
   const g = dagGevinst(ny);
   if (g) { ny.gevinst = Math.round(g.kr * 100) / 100; ny.gFør = g.før; ny.gNu = g.nu; }
   const d = dagbog(); d.push(ny);
-  gemL("dagbog", JSON.stringify(d)); gemL("aktivBil", bilen.id); vis();
+  gemL("dagbog", JSON.stringify(d)); if (!visAlle()) gemL("aktivBil", bilen.id); vis();
 });
 
 /* ---------- bil-dialog ---------- */
@@ -1997,16 +2088,107 @@ let installEvt = null;
 const installKnap = document.getElementById("installer");
 const erApp = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 if (erApp) installKnap.hidden = true;
-addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
-addEventListener("appinstalled", () => { installKnap.hidden = true; });
-installKnap.onclick = async () => {
-  if (installEvt) { installEvt.prompt(); await installEvt.userChoice; installEvt = null; return; }
-  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  document.getElementById("installTekst").innerHTML = ios
-    ? `<ol><li>Åbn siden i <b>Safari</b>.</li><li>Tryk på <b>Del</b>-knappen (firkanten med pilen op) nederst.</li><li>Vælg <b>Føj til hjemmeskærm</b> og tryk <b>Tilføj</b>.</li></ol>`
-    : `<ol><li>Åbn siden i <b>Chrome</b> på telefonen.</li><li>Tryk på <b>de tre prikker</b> øverst til højre.</li><li>Vælg <b>Installer app</b> eller <b>Føj til startskærm</b>.</li></ol>`;
-  document.getElementById("installDlg").showModal();
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if (data) vis(); });
+addEventListener("appinstalled", () => { installKnap.hidden = true; gemL("installeret", "ja"); if (data) vis(); });
+
+// Hvilken telefon og browser er vi i? (bruges kun til at vise den rigtige vejledning)
+function browserInfo() {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  const inApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|LinkedInApp|Snapchat|musical_ly|TikTok|Line\//.test(ua);
+  const hvilken = /Instagram/.test(ua) ? "Instagram" : /Messenger|FB_IAB.*MESSENGER/i.test(ua) ? "Messenger" : /FBAN|FBAV|FB_IAB|FBIOS/.test(ua) ? "Facebook" : "appen";
+  const browser = ios ? (/CriOS/.test(ua) ? "chrome" : /FxiOS/.test(ua) ? "firefox" : /EdgiOS/.test(ua) ? "edge" : "safari")
+    : /SamsungBrowser/.test(ua) ? "samsung" : /Firefox/.test(ua) ? "firefox" : "chrome";
+  return { ios, android, mobil: ios || android, inApp, hvilken, browser };
+}
+const IK = {
+  del: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`,
+  prikker: `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`,
+  prikkerV: `<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>`,
+  menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>`,
+  kompas: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>`,
 };
+const ik = (x) => `<span class="trin-ik">${IK[x]}</span>`;
+const QR_SVG = `<svg viewBox="0 0 27 27" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" role="img" aria-label="QR-kode til tankklar.dk"><rect width="27" height="27" fill="#fff"/><path d="M1,1h1v1h-1zM2,1h1v1h-1zM3,1h1v1h-1zM4,1h1v1h-1zM5,1h1v1h-1zM6,1h1v1h-1zM7,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM11,1h1v1h-1zM13,1h1v1h-1zM14,1h1v1h-1zM15,1h1v1h-1zM19,1h1v1h-1zM20,1h1v1h-1zM21,1h1v1h-1zM22,1h1v1h-1zM23,1h1v1h-1zM24,1h1v1h-1zM25,1h1v1h-1zM1,2h1v1h-1zM7,2h1v1h-1zM10,2h1v1h-1zM13,2h1v1h-1zM15,2h1v1h-1zM19,2h1v1h-1zM25,2h1v1h-1zM1,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM5,3h1v1h-1zM7,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM12,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM19,3h1v1h-1zM21,3h1v1h-1zM22,3h1v1h-1zM23,3h1v1h-1zM25,3h1v1h-1zM1,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM7,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM14,4h1v1h-1zM15,4h1v1h-1zM16,4h1v1h-1zM19,4h1v1h-1zM21,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM25,4h1v1h-1zM1,5h1v1h-1zM3,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM7,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM15,5h1v1h-1zM17,5h1v1h-1zM19,5h1v1h-1zM21,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM25,5h1v1h-1zM1,6h1v1h-1zM7,6h1v1h-1zM9,6h1v1h-1zM10,6h1v1h-1zM11,6h1v1h-1zM14,6h1v1h-1zM19,6h1v1h-1zM25,6h1v1h-1zM1,7h1v1h-1zM2,7h1v1h-1zM3,7h1v1h-1zM4,7h1v1h-1zM5,7h1v1h-1zM6,7h1v1h-1zM7,7h1v1h-1zM9,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM17,7h1v1h-1zM19,7h1v1h-1zM20,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM23,7h1v1h-1zM24,7h1v1h-1zM25,7h1v1h-1zM11,8h1v1h-1zM12,8h1v1h-1zM15,8h1v1h-1zM16,8h1v1h-1zM1,9h1v1h-1zM3,9h1v1h-1zM7,9h1v1h-1zM8,9h1v1h-1zM11,9h1v1h-1zM14,9h1v1h-1zM15,9h1v1h-1zM16,9h1v1h-1zM20,9h1v1h-1zM23,9h1v1h-1zM25,9h1v1h-1zM4,10h1v1h-1zM13,10h1v1h-1zM14,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM22,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM1,11h1v1h-1zM2,11h1v1h-1zM4,11h1v1h-1zM5,11h1v1h-1zM7,11h1v1h-1zM8,11h1v1h-1zM10,11h1v1h-1zM11,11h1v1h-1zM12,11h1v1h-1zM13,11h1v1h-1zM16,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM20,11h1v1h-1zM21,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM25,11h1v1h-1zM1,12h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM14,12h1v1h-1zM18,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM2,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM16,13h1v1h-1zM17,13h1v1h-1zM19,13h1v1h-1zM25,13h1v1h-1zM2,14h1v1h-1zM10,14h1v1h-1zM13,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM1,15h1v1h-1zM2,15h1v1h-1zM4,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM13,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM25,15h1v1h-1zM3,16h1v1h-1zM4,16h1v1h-1zM9,16h1v1h-1zM10,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM15,16h1v1h-1zM17,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM22,16h1v1h-1zM1,17h1v1h-1zM2,17h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM5,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM8,17h1v1h-1zM10,17h1v1h-1zM14,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM24,17h1v1h-1zM9,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM17,18h1v1h-1zM21,18h1v1h-1zM25,18h1v1h-1zM1,19h1v1h-1zM2,19h1v1h-1zM3,19h1v1h-1zM4,19h1v1h-1zM5,19h1v1h-1zM6,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM11,19h1v1h-1zM12,19h1v1h-1zM17,19h1v1h-1zM19,19h1v1h-1zM21,19h1v1h-1zM25,19h1v1h-1zM1,20h1v1h-1zM7,20h1v1h-1zM11,20h1v1h-1zM14,20h1v1h-1zM16,20h1v1h-1zM17,20h1v1h-1zM21,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM1,21h1v1h-1zM3,21h1v1h-1zM4,21h1v1h-1zM5,21h1v1h-1zM7,21h1v1h-1zM10,21h1v1h-1zM11,21h1v1h-1zM12,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM16,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM21,21h1v1h-1zM24,21h1v1h-1zM25,21h1v1h-1zM1,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM7,22h1v1h-1zM10,22h1v1h-1zM13,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM21,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM1,23h1v1h-1zM3,23h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM7,23h1v1h-1zM9,23h1v1h-1zM11,23h1v1h-1zM13,23h1v1h-1zM14,23h1v1h-1zM15,23h1v1h-1zM16,23h1v1h-1zM18,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM24,23h1v1h-1zM25,23h1v1h-1zM1,24h1v1h-1zM7,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM15,24h1v1h-1zM17,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM1,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM5,25h1v1h-1zM6,25h1v1h-1zM7,25h1v1h-1zM9,25h1v1h-1zM10,25h1v1h-1zM11,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM17,25h1v1h-1zM22,25h1v1h-1zM25,25h1v1h-1z" fill="#0C0F14"/></svg>`;
+function installVejledning() {
+  const b = browserInfo();
+  if (b.inApp) return { titel: `Åbn Tank klar i din browser`, html: `
+    <p class="install-intro">Du har åbnet linket inde i <b>${esc(b.hvilken)}</b>. Herinde kan appen ikke lægges på hjemmeskærmen, og dine indstillinger bliver ikke gemt.</p>
+    <ol class="trin">
+      <li>Tryk på ${ik(b.ios ? "prikkerV" : "prikker")} <b>de tre prikker</b> ${b.ios ? "nederst eller øverst til højre" : "øverst til højre"}.</li>
+      <li>Vælg <b>${b.ios ? "Åbn i Safari" : "Åbn i browser"}</b> ${b.ios ? "(eller <b>Åbn i ekstern browser</b>)" : "(eller <b>Åbn i Chrome</b>)"}.</li>
+      <li>Følg derefter vejledningen, der kommer frem.</li>
+    </ol>
+    <p class="install-intro" style="margin-top:12px">Kan du ikke finde det? Kopiér linket, og indsæt det i ${b.ios ? "Safari" : "Chrome"}:</p>
+    <button type="button" class="knap bred" data-act="kopier-link">Kopiér tankklar.dk</button>` };
+  if (b.ios && b.browser === "safari") return { titel: "Læg Tank klar på din iPhone", html: `
+    <ol class="trin">
+      <li>Tryk på ${ik("del")} <b>Del</b>-knappen. Den sidder nederst på skærmen. <span class="trin-hjælp">Ser du den ikke, så tryk først på ${ik("prikkerV")} nederst til højre, eller tryk én gang på adresselinjen.</span></li>
+      <li>Rul lidt ned, og tryk på ${ik("plus")} <b>Føj til hjemmeskærm</b>.</li>
+      <li>Tryk <b>Tilføj</b> øverst til højre.</li>
+    </ol>
+    <p class="install-intro">Så ligger Tank klar på din hjemmeskærm som en almindelig app. 🎉</p>` };
+  if (b.ios) return { titel: "Læg Tank klar på din iPhone", html: `
+    <ol class="trin">
+      <li>Tryk på ${ik("del")} <b>Del</b>-ikonet ${b.browser === "chrome" ? "øverst til højre ved adresselinjen" : "i menuen"}.</li>
+      <li>Vælg ${ik("plus")} <b>Føj til hjemmeskærm</b>. Rul ned, hvis du ikke ser den.</li>
+      <li>Tryk <b>Tilføj</b>.</li>
+    </ol>
+    <p class="install-intro">Kan du ikke finde <b>Føj til hjemmeskærm</b>, så åbn <b>tankklar.dk</b> i ${ik("kompas")} <b>Safari</b> i stedet. Det virker altid der.</p>
+    <button type="button" class="knap bred" data-act="kopier-link">Kopiér linket til Safari</button>` };
+  if (b.android && b.browser === "samsung") return { titel: "Læg Tank klar på din telefon", html: `
+    <ol class="trin">
+      <li>Tryk på ${ik("menu")} <b>menuen</b> nederst til højre.</li>
+      <li>Vælg <b>Tilføj side til</b> og derefter <b>Startskærm</b>.</li>
+      <li>Tryk <b>Tilføj</b>.</li>
+    </ol>` };
+  if (b.android) return { titel: "Læg Tank klar på din telefon", html: `
+    <ol class="trin">
+      <li>Tryk på ${ik("prikker")} <b>de tre prikker</b> øverst til højre.</li>
+      <li>Vælg <b>Installer app</b> (eller <b>Føj til startskærm</b>).</li>
+      <li>Tryk <b>Installer</b>.</li>
+    </ol>` };
+  return { titel: "Få Tank klar på telefonen", html: `
+    <div class="install-qr">${QR_SVG}</div>
+    <p class="install-intro" style="text-align:center">Scan koden med telefonens kamera – så åbner Tank klar, og appen viser dig, hvordan du lægger den på hjemmeskærmen.</p>
+    <p class="install-intro" style="text-align:center;font-size:14px">Vil du have den på computeren, kan du klikke på installér-ikonet i højre side af adresselinjen i Chrome eller Edge.</p>` };
+}
+function visInstallGuide() {
+  const v = installVejledning();
+  document.getElementById("installTitel").textContent = v.titel;
+  document.getElementById("installTekst").innerHTML = v.html;
+  document.getElementById("installDlg").showModal();
+}
+async function installer() {
+  if (installEvt) { installEvt.prompt(); const r = await installEvt.userChoice.catch(() => null); installEvt = null; if (r && r.outcome === "accepted") gemL("installeret", "ja"); if (data) vis(); return; }
+  visInstallGuide();
+}
+installKnap.onclick = installer;
+document.getElementById("installDlg").addEventListener("click", async e => {
+  if (!e.target.closest('[data-act="kopier-link"]')) return;
+  const k = e.target.closest("button");
+  try { await navigator.clipboard.writeText("https://tankklar.dk"); k.textContent = "Kopieret ✓ – indsæt det i browseren"; }
+  catch { k.textContent = "tankklar.dk"; }
+});
+
+// Påmindelse på Nu-fanen: fra 2. besøg (med det samme i Facebook m.fl.), kan lukkes i 14 dage
+(function tælBesøg() { const d = new Date().toLocaleDateString("sv-SE"); if (hentL("sidsteBesøg") !== d) { gemL("sidsteBesøg", d); gemL("besøg", String((+hentL("besøg") || 0) + 1)); } })();
+function installBanner() {
+  if (erApp || hentL("installeret") === "ja") return "";
+  const b = browserInfo(), skjult = +hentL("installSkjult") || 0;
+  if (!b.inApp && ((+hentL("besøg") || 0) < 2 || Date.now() - skjult < 14 * 864e5)) return "";
+  const tekst = b.inApp ? [`Åbn Tank klar i din browser`, `Du er inde i ${esc(b.hvilken)}. Åbn siden i ${b.ios ? "Safari" : "Chrome"}, så dine indstillinger gemmes, og du kan lægge appen på hjemmeskærmen.`, "Vis mig hvordan"]
+    : !b.mobil ? [`Få Tank klar på telefonen`, `Scan en QR-kode, så har du appen med i bilen.`, "Vis QR-koden"]
+    : [`Læg Tank klar på hjemmeskærmen`, `Så er den klar med ét tryk, når du skal tanke – helt gratis og uden app-butik.`, installEvt ? "Installer" : "Vis mig hvordan"];
+  return `<section><div class="install-banner">
+    <div class="install-ikon"><img src="ikoner/ikon-192.png" alt=""></div>
+    <div class="install-tekst"><b>${tekst[0]}</b><p>${tekst[1]}</p>
+      <div class="install-knapper"><button type="button" class="knap primær" data-act="installer">${tekst[2]}</button>
+      ${b.inApp ? "" : `<button type="button" class="knap" data-act="skjul-install">Ikke nu</button>`}</div></div>
+  </div></section>`;
+}
 
 hent();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
