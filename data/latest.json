@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "opdateret": "2026-12-01T17:15+01:00",
+  "opdateret": "2026-12-01T18:20+01:00",
   "idag": "2026-12-01",
   "imorgen": "2026-12-02",
   "braendstof": {
@@ -117,15 +117,15 @@
   "marked": {
     "handlet_i_dag": true,
     "usd_dkk": 6.8522,
-    "brent_usd": 94.7,
-    "brent_pct": 4.71,
-    "benzin_kost": 4.5676,
-    "benzin_pct": 4.39,
-    "benzin": 0.234,
+    "brent_usd": 94.23,
+    "brent_pct": 4.19,
+    "benzin_kost": 4.5602,
+    "benzin_pct": 4.22,
+    "benzin": 0.224,
     "diesel_marked": "amerikansk",
-    "diesel_kost": 6.8033,
-    "diesel_pct": 4.66,
-    "diesel": 0.369,
+    "diesel_kost": 6.7814,
+    "diesel_pct": 4.32,
+    "diesel": 0.341,
     "kilde": "CNBC"
   },
   "el": {
