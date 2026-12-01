@@ -407,8 +407,9 @@ def send_alarmer(braendstof, nu, el=None):
 # ---------- kendte afgiftsændringer ----------
 # Beløb i kr. pr. liter UDEN moms (2 kr. med moms = 1,60 kr. uden). Ret her, hvis loven ender anderledes.
 AFGIFTSAENDRINGER = [
-    {"dato": "2027-01-01", "benzin": -1.60, "diesel": -1.60,
-     "tekst": "Afgiften på benzin og diesel sænkes 2 kr. pr. liter i hele 2027"},
+    # L 104 (vedtaget 26.11.2026) rykkede nedsættelsen frem til 1. december 2026; den fortsætter hele 2027
+    {"dato": "2026-12-01", "benzin": -1.60, "diesel": -1.60,
+     "tekst": "Afgiften på benzin og diesel er sænket 2 kr. pr. liter frem til udgangen af 2027"},
     {"dato": "2028-01-01", "benzin": +1.60, "diesel": +1.60,
      "tekst": "Den midlertidige afgiftsnedsættelse udløber, og afgiften stiger igen 2 kr. pr. liter"},
 ]
@@ -511,6 +512,8 @@ def model_regnskab(b, historik, dage=21):
     for f, n in zip(historik, historik[1:]):
         a, bb = f.get(f"model_a_{b}"), f.get(f"model_b_{b}")
         if a is None or bb is None or n.get(b) is None or n.get("endelig") is False:
+            continue
+        if abs(afgift_spring(b, f["dato"], n["dato"])) > 0.005:   # afgiftsdage måler ikke modellernes evne
             continue
         fejl["A"].append(abs(a - n[b])); fejl["B"].append(abs(bb - n[b]))
     fejl = {k: v[-dage:] for k, v in fejl.items()}
@@ -652,6 +655,7 @@ def main():
         "el_idag": el_idag,
         "advarsler": advarsler,
         "kommende_afgift": kommende_afgift(idag),
+        "afgiftsdatoer": [a["dato"] for a in AFGIFTSAENDRINGER],
     }
 
     if braendstof["benzin"]["idag"] is not None or braendstof["diesel"]["idag"] is not None or el_idag:
