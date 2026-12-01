@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "opdateret": "2026-12-01T06:42+01:00",
+  "opdateret": "2026-12-01T06:47+01:00",
   "idag": "2026-12-01",
   "imorgen": "2026-12-02",
   "braendstof": {
@@ -80,9 +80,9 @@
     {
       "navn": "Shell",
       "benzin": 15.59,
-      "diesel": 17.44,
+      "diesel": 17.39,
       "benzin_imorgen": 15.62,
-      "diesel_imorgen": 17.35
+      "diesel_imorgen": 17.3
     },
     {
       "navn": "OIL!",
@@ -119,13 +119,13 @@
     "usd_dkk": 6.8603,
     "brent_usd": 91.83,
     "brent_pct": 1.54,
-    "benzin_kost": 4.4535,
-    "benzin_pct": 1.66,
-    "benzin": 0.123,
+    "benzin_kost": 4.4523,
+    "benzin_pct": 1.63,
+    "benzin": 0.121,
     "diesel_marked": "amerikansk",
-    "diesel_kost": 6.5906,
-    "diesel_pct": 1.26,
-    "diesel": 0.15,
+    "diesel_kost": 6.5877,
+    "diesel_pct": 1.22,
+    "diesel": 0.146,
     "kilde": "CNBC"
   },
   "el": null,
