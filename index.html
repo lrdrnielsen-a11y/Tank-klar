@@ -336,6 +336,8 @@ svg.graf { width: 100%; height: auto; display: block; overflow: visible; }
 .install-qr { width: 220px; max-width: 70%; margin: 6px auto 12px; padding: 10px; background: #fff; border-radius: 18px; }
 .install-qr svg { display: block; width: 100%; height: auto; }
 
+.afgift-note { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: var(--soft); font-size: 15px; }
+
 /* faneblade i bunden */
 .bundmenu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); }
@@ -1714,6 +1716,7 @@ function metodeKort() {
     <h2>Sådan beregnes prognosen</h2>
     <p class="under">Dagens pris + ændringen i markedsprisen på benzin og diesel omregnet til kr./L med dagens dollarkurs og moms.${m.diesel_marked === "europæisk" ? " Diesel følger gasolie-kursen i London, som danske dieselpriser bygger på." : ""}${Object.values(data.braendstof).some(x => x.metode === "margin") ? " Prognosen sammenligner også pumpeprisen med indkøbsprisen: tjener kæderne mindre end normalt, er en stigning på vej – og omvendt. Den holder selv regnskab med, hvor ofte „stiger“ og „falder“ har holdt, og dæmper den retning, der har ramt dårligst." : " Om nogle dage begynder prognosen også at sammenligne pumpeprisen med indkøbsprisen, så den kan se prisstigninger komme."} Prognosen er vejledende.${m.handlet_i_dag === false ? " Markedet har holdt lukket i dag, så prisen regnes som uændret." : ""}</p>
     ${modelTekst()}
+    <p class="under afgift-note"><b>Afgifter:</b> Prognosen bygger på oliemarkedet og ved ikke selv, når Folketinget ændrer afgiften på benzin og diesel. Kendte ændringer bliver lagt ind på forhånd, men en ny eller ændret afgift kan nå at slå igennem, før appen kender den – så kan prisen ændre sig langt mere, end prognosen viser.</p>
     <div class="fire">
       <div><div class="e">Brent råolie</div><div class="mono">${m.brent_usd != null ? "$" + kr(m.brent_usd) : "–"}</div><div class="l">${pct(m.brent_pct)}</div></div>
       <div><div class="e">Benzin-future</div><div class="mono">${pct(m.benzin_pct)}</div><div class="l">seneste handelsdag</div></div>
@@ -1829,7 +1832,7 @@ function vis() {
     <section><div class="kort"><h2>Hvor præcis er prognosen?</h2>
       <p class="under">Prognosen fra aftenen før sammenlignet med den faktiske landspris efter kæderne har ændret prisen kl. 11 – og gennemsnittet de seneste 14 dage. Før kl. 11:15 vises gårsdagens resultat.</p>
       <div class="${gitter()}">${mine().map(præKort).join("")}</div>
-      <p class="fod">Grøn = under 10 øre fra, gul = under 25 øre, rød = mere. Den typiske afvigelse vises også ved prisen i morgen, så du kan se, hvor meget du kan regne med prognosen.</p></div></section>
+      <p class="fod">Grøn = under 10 øre fra, gul = under 25 øre, rød = mere. Den typiske afvigelse vises også ved prisen i morgen, så du kan se, hvor meget du kan regne med prognosen. Dage, hvor afgiften blev ændret, tæller ikke med, fordi de ikke skyldes markedet.</p></div></section>
     ${medEl ? elKort() : ""}
     ${metodeKort()}
     ${medEl ? elOmKort() : ""}
