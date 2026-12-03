@@ -536,19 +536,19 @@
   },
   {
     "dato": "2026-12-03",
-    "endelig": false,
+    "endelig": true,
     "el_DK1": null,
     "el_DK2": null,
-    "benzin": 13.39,
+    "benzin": 13.59,
     "diesel": 15.19,
-    "kost_benzin": 4.6669,
-    "kost_diesel": 6.8004,
-    "kost_brent": 4.1048,
-    "model_a_benzin": 13.49,
-    "model_b_benzin": 13.44,
-    "model_a_diesel": 15.22,
-    "model_b_diesel": 15.23,
-    "prognose_benzin": 13.49,
-    "prognose_diesel": 15.22
+    "kost_benzin": 4.6241,
+    "kost_diesel": 6.7115,
+    "kost_brent": 4.0594,
+    "model_a_benzin": 13.64,
+    "model_b_benzin": 13.62,
+    "model_a_diesel": 15.21,
+    "model_b_diesel": 15.22,
+    "prognose_benzin": 13.64,
+    "prognose_diesel": 15.21
   }
 ]
