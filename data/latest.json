@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "opdateret": "2026-12-05T17:15+01:00",
+  "opdateret": "2026-12-05T18:20+01:00",
   "idag": "2026-12-05",
   "imorgen": "2026-12-06",
   "braendstof": {
@@ -118,7 +118,7 @@
     "handlet_i_dag": true,
     "usd_dkk": 6.9189,
     "brent_usd": 91.63,
-    "brent_pct": 0.0,
+    "brent_pct": -1.41,
     "benzin_kost": 4.4941,
     "benzin_pct": -2.15,
     "benzin": -0.11,
