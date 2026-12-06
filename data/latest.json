@@ -1,8 +1,8 @@
 {
   "demo": false,
-  "opdateret": "2026-12-05T18:20+01:00",
-  "idag": "2026-12-05",
-  "imorgen": "2026-12-06",
+  "opdateret": "2026-12-06T02:52+01:00",
+  "idag": "2026-12-06",
+  "imorgen": "2026-12-07",
   "braendstof": {
     "benzin": {
       "idag": 13.59,
@@ -17,8 +17,8 @@
           3
         ],
         "ned": [
-          4,
-          8
+          3,
+          7
         ]
       },
       "afgift": null,
@@ -42,8 +42,8 @@
           6
         ],
         "ned": [
-          6,
-          7
+          5,
+          6
         ]
       },
       "afgift": null,
@@ -115,86 +115,24 @@
   ],
   "kilde": "BenzinSignal (benzinsignal.dk/data)",
   "marked": {
-    "handlet_i_dag": true,
+    "handlet_i_dag": false,
     "usd_dkk": 6.9189,
     "brent_usd": 91.63,
-    "brent_pct": -1.41,
+    "brent_pct": 0.0,
     "benzin_kost": 4.4941,
     "benzin_pct": -2.15,
-    "benzin": -0.11,
+    "benzin": 0.0,
     "diesel_marked": "amerikansk",
     "diesel_kost": 6.3168,
     "diesel_pct": -3.74,
-    "diesel": -0.287,
+    "diesel": 0.0,
     "kilde": "CNBC"
   },
-  "el": {
-    "dato": "2026-12-06",
-    "DK1": {
-      "gennemsnit": 1.919,
-      "billigst_start": 4,
-      "billigst_gennemsnit": 1.605,
-      "timer": [
-        1.708,
-        1.731,
-        1.68,
-        1.614,
-        1.608,
-        1.607,
-        1.601,
-        1.632,
-        1.703,
-        1.772,
-        1.769,
-        1.818,
-        1.818,
-        1.843,
-        1.89,
-        2.143,
-        2.314,
-        2.473,
-        2.445,
-        2.383,
-        2.365,
-        2.162,
-        2.067,
-        1.904
-      ]
-    },
-    "DK2": {
-      "gennemsnit": 1.947,
-      "billigst_start": 3,
-      "billigst_gennemsnit": 1.623,
-      "timer": [
-        1.74,
-        1.739,
-        1.68,
-        1.614,
-        1.619,
-        1.636,
-        1.63,
-        1.662,
-        1.771,
-        1.844,
-        1.842,
-        1.852,
-        1.86,
-        1.9,
-        1.945,
-        2.174,
-        2.343,
-        2.48,
-        2.442,
-        2.4,
-        2.388,
-        2.176,
-        2.077,
-        1.909
-      ]
-    }
-  },
+  "el": null,
   "el_idag": null,
-  "advarsler": [],
+  "advarsler": [
+    "Morgendagens elpriser er ikke offentliggjort endnu"
+  ],
   "kommende_afgift": null,
   "afgiftsdatoer": [
     "2026-12-01",
