@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "opdateret": "2026-12-06T13:15+01:00",
+  "opdateret": "2026-12-06T15:15+01:00",
   "idag": "2026-12-06",
   "imorgen": "2026-12-07",
   "braendstof": {
@@ -64,6 +64,20 @@
       "diesel_imorgen": 14.89
     },
     {
+      "navn": "F24",
+      "benzin": 13.59,
+      "diesel": 14.89,
+      "benzin_imorgen": 13.62,
+      "diesel_imorgen": 14.89
+    },
+    {
+      "navn": "Q8",
+      "benzin": 13.69,
+      "diesel": 14.99,
+      "benzin_imorgen": 13.72,
+      "diesel_imorgen": 14.99
+    },
+    {
       "navn": "Shell",
       "benzin": 13.59,
       "diesel": 14.99,
@@ -92,25 +106,11 @@
       "diesel_imorgen": 14.9
     },
     {
-      "navn": "F24",
-      "benzin": 13.6,
-      "diesel": 14.9,
-      "benzin_imorgen": 13.63,
-      "diesel_imorgen": 14.9
-    },
-    {
       "navn": "Circle K",
       "benzin": 13.69,
       "diesel": 14.99,
       "benzin_imorgen": 13.72,
       "diesel_imorgen": 14.99
-    },
-    {
-      "navn": "Q8",
-      "benzin": 13.76,
-      "diesel": 15.07,
-      "benzin_imorgen": 13.79,
-      "diesel_imorgen": 15.07
     }
   ],
   "kilde": "BenzinSignal (benzinsignal.dk/data)",
