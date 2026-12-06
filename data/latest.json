@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "opdateret": "2026-12-06T11:15+01:00",
+  "opdateret": "2026-12-06T13:15+01:00",
   "idag": "2026-12-06",
   "imorgen": "2026-12-07",
   "braendstof": {
@@ -24,9 +24,9 @@
       "afgift": null,
       "model": {
         "valgt": "A",
-        "dage": 10,
-        "fejl_a": 4.8,
-        "fejl_b": 8.0
+        "dage": 11,
+        "fejl_a": 4.6,
+        "fejl_b": 7.3
       }
     },
     "diesel": {
@@ -49,9 +49,9 @@
       "afgift": null,
       "model": {
         "valgt": "A",
-        "dage": 10,
-        "fejl_a": 8.4,
-        "fejl_b": 12.0
+        "dage": 11,
+        "fejl_a": 7.6,
+        "fejl_b": 11.3
       }
     }
   },
@@ -128,11 +128,73 @@
     "diesel": 0.0,
     "kilde": "CNBC"
   },
-  "el": null,
+  "el": {
+    "dato": "2026-12-07",
+    "DK1": {
+      "gennemsnit": 2.335,
+      "billigst_start": 21,
+      "billigst_gennemsnit": 1.364,
+      "timer": [
+        1.873,
+        1.832,
+        1.792,
+        1.775,
+        1.748,
+        1.862,
+        1.846,
+        2.312,
+        5.144,
+        4.337,
+        3.65,
+        2.853,
+        2.58,
+        2.535,
+        2.62,
+        2.707,
+        2.648,
+        2.216,
+        2.139,
+        1.82,
+        1.658,
+        1.515,
+        1.426,
+        1.151
+      ]
+    },
+    "DK2": {
+      "gennemsnit": 2.484,
+      "billigst_start": 21,
+      "billigst_gennemsnit": 1.327,
+      "timer": [
+        1.878,
+        1.828,
+        1.795,
+        1.781,
+        1.759,
+        1.896,
+        2.87,
+        4.48,
+        5.254,
+        4.417,
+        3.66,
+        2.906,
+        2.628,
+        2.569,
+        2.668,
+        2.757,
+        2.697,
+        2.223,
+        2.118,
+        1.81,
+        1.644,
+        1.503,
+        1.402,
+        1.076
+      ]
+    }
+  },
   "el_idag": null,
-  "advarsler": [
-    "Morgendagens elpriser er ikke offentliggjort endnu"
-  ],
+  "advarsler": [],
   "kommende_afgift": null,
   "afgiftsdatoer": [
     "2026-12-01",
