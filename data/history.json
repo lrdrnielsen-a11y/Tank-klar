@@ -607,16 +607,16 @@
     "endelig": true,
     "el_DK1": null,
     "el_DK2": null,
-    "benzin": 13.59,
-    "diesel": 14.79,
-    "kost_benzin": 4.5605,
-    "kost_diesel": 6.381,
-    "kost_brent": 4.0324,
-    "model_a_benzin": 13.63,
-    "model_b_benzin": 13.6,
-    "model_a_diesel": 14.81,
-    "model_b_diesel": 14.84,
-    "prognose_benzin": 13.63,
-    "prognose_diesel": 14.81
+    "benzin": 13.49,
+    "diesel": 14.69,
+    "kost_benzin": 4.5334,
+    "kost_diesel": 6.319,
+    "kost_brent": 3.9894,
+    "model_a_benzin": 13.55,
+    "model_b_benzin": 13.5,
+    "model_a_diesel": 14.72,
+    "model_b_diesel": 14.75,
+    "prognose_benzin": 13.55,
+    "prognose_diesel": 14.72
   }
 ]
