@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "opdateret": "2026-12-12T11:15+01:00",
+  "opdateret": "2026-12-12T11:43+01:00",
   "idag": "2026-12-12",
   "imorgen": "2026-12-13",
   "braendstof": {
@@ -24,9 +24,9 @@
       "afgift": null,
       "model": {
         "valgt": "A",
-        "dage": 16,
-        "fejl_a": 5.7,
-        "fejl_b": 6.3
+        "dage": 17,
+        "fejl_a": 5.4,
+        "fejl_b": 6.2
       }
     },
     "diesel": {
@@ -49,9 +49,9 @@
       "afgift": null,
       "model": {
         "valgt": "A",
-        "dage": 16,
-        "fejl_a": 8.8,
-        "fejl_b": 12.5
+        "dage": 17,
+        "fejl_a": 8.3,
+        "fejl_b": 12.0
       }
     }
   },
