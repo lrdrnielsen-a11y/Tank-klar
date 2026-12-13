@@ -1,13 +1,13 @@
 {
   "demo": false,
-  "opdateret": "2026-12-13T17:15+01:00",
+  "opdateret": "2026-12-13T18:20+01:00",
   "idag": "2026-12-13",
   "imorgen": "2026-12-14",
   "braendstof": {
     "benzin": {
       "idag": 13.39,
-      "imorgen": 13.38,
-      "aendring": -0.01,
+      "imorgen": 13.39,
+      "aendring": -0.0,
       "anbefaling": "lige_meget",
       "kilde_idag": "stationerne",
       "metode": "margin",
@@ -60,49 +60,49 @@
       "navn": "OK",
       "benzin": 13.39,
       "diesel": 14.39,
-      "benzin_imorgen": 13.38,
+      "benzin_imorgen": 13.39,
       "diesel_imorgen": 14.37
     },
     {
       "navn": "F24",
       "benzin": 13.39,
       "diesel": 14.39,
-      "benzin_imorgen": 13.38,
+      "benzin_imorgen": 13.39,
       "diesel_imorgen": 14.37
     },
     {
       "navn": "Q8",
       "benzin": 13.49,
       "diesel": 14.49,
-      "benzin_imorgen": 13.48,
+      "benzin_imorgen": 13.49,
       "diesel_imorgen": 14.47
     },
     {
       "navn": "Shell",
       "benzin": 13.39,
       "diesel": 14.49,
-      "benzin_imorgen": 13.38,
+      "benzin_imorgen": 13.39,
       "diesel_imorgen": 14.47
     },
     {
       "navn": "OIL!",
       "benzin": 13.39,
       "diesel": 14.39,
-      "benzin_imorgen": 13.38,
+      "benzin_imorgen": 13.39,
       "diesel_imorgen": 14.37
     },
     {
       "navn": "Go'on",
       "benzin": 13.4,
       "diesel": 14.4,
-      "benzin_imorgen": 13.39,
+      "benzin_imorgen": 13.4,
       "diesel_imorgen": 14.38
     },
     {
       "navn": "Circle K",
       "benzin": 13.49,
       "diesel": 14.49,
-      "benzin_imorgen": 13.48,
+      "benzin_imorgen": 13.49,
       "diesel_imorgen": 14.47
     }
   ],
@@ -112,12 +112,12 @@
     "usd_dkk": 6.9086,
     "brent_usd": 84.77,
     "brent_pct": 0.0,
-    "benzin_kost": 4.275,
-    "benzin_pct": -5.49,
+    "benzin_kost": 4.3004,
+    "benzin_pct": 0.0,
     "benzin": 0.0,
     "diesel_marked": "amerikansk",
-    "diesel_kost": 5.8645,
-    "diesel_pct": -4.08,
+    "diesel_kost": 5.8754,
+    "diesel_pct": 0.0,
     "diesel": 0.0,
     "kilde": "CNBC"
   },
