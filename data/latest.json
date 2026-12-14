@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "opdateret": "2026-12-14T13:15+01:00",
+  "opdateret": "2026-12-14T15:15+01:00",
   "idag": "2026-12-14",
   "imorgen": "2026-12-15",
   "braendstof": {
@@ -31,8 +31,8 @@
     },
     "diesel": {
       "idag": 14.39,
-      "imorgen": 14.35,
-      "aendring": -0.04,
+      "imorgen": 14.36,
+      "aendring": -0.03,
       "anbefaling": "lige_meget",
       "kilde_idag": "stationerne",
       "metode": "margin",
@@ -61,49 +61,56 @@
       "benzin": 13.39,
       "diesel": 14.39,
       "benzin_imorgen": 13.39,
-      "diesel_imorgen": 14.35
+      "diesel_imorgen": 14.36
     },
     {
       "navn": "F24",
       "benzin": 13.39,
       "diesel": 14.39,
       "benzin_imorgen": 13.39,
-      "diesel_imorgen": 14.35
+      "diesel_imorgen": 14.36
     },
     {
       "navn": "Q8",
       "benzin": 13.49,
       "diesel": 14.49,
       "benzin_imorgen": 13.49,
-      "diesel_imorgen": 14.45
+      "diesel_imorgen": 14.46
     },
     {
       "navn": "Shell",
       "benzin": 13.39,
       "diesel": 14.49,
       "benzin_imorgen": 13.39,
-      "diesel_imorgen": 14.45
+      "diesel_imorgen": 14.46
     },
     {
       "navn": "OIL!",
       "benzin": 13.39,
       "diesel": 14.39,
       "benzin_imorgen": 13.39,
-      "diesel_imorgen": 14.35
+      "diesel_imorgen": 14.36
     },
     {
       "navn": "Go'on",
       "benzin": 13.4,
       "diesel": 14.4,
       "benzin_imorgen": 13.4,
-      "diesel_imorgen": 14.36
+      "diesel_imorgen": 14.37
+    },
+    {
+      "navn": "Uno-X",
+      "benzin": 13.4,
+      "diesel": 14.4,
+      "benzin_imorgen": 13.4,
+      "diesel_imorgen": 14.37
     },
     {
       "navn": "Circle K",
       "benzin": 13.49,
       "diesel": 14.49,
       "benzin_imorgen": 13.49,
-      "diesel_imorgen": 14.45
+      "diesel_imorgen": 14.46
     }
   ],
   "kilde": "BenzinSignal (benzinsignal.dk/data)",
@@ -112,13 +119,13 @@
     "usd_dkk": 6.9086,
     "brent_usd": 85.64,
     "brent_pct": 1.03,
-    "benzin_kost": 4.3192,
-    "benzin_pct": 0.44,
-    "benzin": 0.042,
+    "benzin_kost": 4.3307,
+    "benzin_pct": 0.7,
+    "benzin": 0.056,
     "diesel_marked": "amerikansk",
-    "diesel_kost": 5.834,
-    "diesel_pct": -0.71,
-    "diesel": -0.027,
+    "diesel_kost": 5.8426,
+    "diesel_pct": -0.56,
+    "diesel": -0.016,
     "kilde": "CNBC"
   },
   "el": {
