@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "opdateret": "2026-12-19T00:52+01:00",
+  "opdateret": "2026-12-19T07:15+01:00",
   "idag": "2026-12-19",
   "imorgen": "2026-12-20",
   "braendstof": {
@@ -115,17 +115,17 @@
   ],
   "kilde": "BenzinSignal (benzinsignal.dk/data)",
   "marked": {
-    "handlet_i_dag": false,
+    "handlet_i_dag": true,
     "usd_dkk": 6.9839,
-    "brent_usd": 90.6,
-    "brent_pct": 1.05,
+    "brent_usd": 90.02,
+    "brent_pct": 0.0,
     "benzin_kost": 4.5478,
     "benzin_pct": 0.12,
-    "benzin": 0.0,
+    "benzin": 0.01,
     "diesel_marked": "amerikansk",
     "diesel_kost": 6.1848,
     "diesel_pct": 0.24,
-    "diesel": 0.0,
+    "diesel": 0.023,
     "kilde": "CNBC"
   },
   "el": null,

@@ -815,11 +815,11 @@
     "diesel": 14.69,
     "kost_benzin": 4.5478,
     "kost_diesel": 6.1848,
-    "kost_brent": 3.9798,
+    "kost_brent": 3.9544,
     "model_a_benzin": 13.6,
-    "model_b_benzin": 13.59,
+    "model_b_benzin": 13.58,
     "model_a_diesel": 14.7,
-    "model_b_diesel": 14.7,
+    "model_b_diesel": 14.69,
     "prognose_benzin": 13.6,
     "prognose_diesel": 14.7
   }
