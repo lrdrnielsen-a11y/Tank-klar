@@ -1,8 +1,8 @@
 {
   "demo": false,
-  "opdateret": "2026-12-22T18:20+01:00",
-  "idag": "2026-12-22",
-  "imorgen": "2026-12-23",
+  "opdateret": "2026-12-23T01:43+01:00",
+  "idag": "2026-12-23",
+  "imorgen": "2026-12-24",
   "braendstof": {
     "benzin": {
       "idag": 13.49,
@@ -18,7 +18,7 @@
         ],
         "ned": [
           1,
-          2
+          1
         ]
       },
       "afgift": null,
@@ -31,8 +31,8 @@
     },
     "diesel": {
       "idag": 14.59,
-      "imorgen": 14.66,
-      "aendring": 0.07,
+      "imorgen": 14.65,
+      "aendring": 0.06,
       "anbefaling": "lige_meget",
       "kilde_idag": "stationerne",
       "metode": "margin",
@@ -61,140 +61,78 @@
       "benzin": 13.49,
       "diesel": 14.59,
       "benzin_imorgen": 13.52,
-      "diesel_imorgen": 14.66
+      "diesel_imorgen": 14.65
     },
     {
       "navn": "F24",
       "benzin": 13.49,
       "diesel": 14.59,
       "benzin_imorgen": 13.52,
-      "diesel_imorgen": 14.66
+      "diesel_imorgen": 14.65
     },
     {
       "navn": "Q8",
       "benzin": 13.59,
       "diesel": 14.69,
       "benzin_imorgen": 13.62,
-      "diesel_imorgen": 14.76
+      "diesel_imorgen": 14.75
     },
     {
       "navn": "Shell",
       "benzin": 13.49,
       "diesel": 14.69,
       "benzin_imorgen": 13.52,
-      "diesel_imorgen": 14.76
+      "diesel_imorgen": 14.75
     },
     {
       "navn": "OIL!",
       "benzin": 13.49,
       "diesel": 14.59,
       "benzin_imorgen": 13.52,
-      "diesel_imorgen": 14.66
+      "diesel_imorgen": 14.65
     },
     {
       "navn": "Go'on",
       "benzin": 13.5,
       "diesel": 14.6,
       "benzin_imorgen": 13.53,
-      "diesel_imorgen": 14.67
+      "diesel_imorgen": 14.66
     },
     {
       "navn": "Uno-X",
       "benzin": 13.5,
       "diesel": 14.6,
       "benzin_imorgen": 13.53,
-      "diesel_imorgen": 14.67
+      "diesel_imorgen": 14.66
     },
     {
       "navn": "Circle K",
       "benzin": 13.59,
       "diesel": 14.69,
       "benzin_imorgen": 13.62,
-      "diesel_imorgen": 14.76
+      "diesel_imorgen": 14.75
     }
   ],
   "kilde": "BenzinSignal (benzinsignal.dk/data)",
   "marked": {
-    "handlet_i_dag": true,
+    "handlet_i_dag": false,
     "usd_dkk": 6.9932,
-    "brent_usd": 93.33,
-    "brent_pct": 3.0,
-    "benzin_kost": 4.6281,
-    "benzin_pct": 1.41,
-    "benzin": 0.089,
+    "brent_usd": 93.9,
+    "brent_pct": 0.0,
+    "benzin_kost": 4.6169,
+    "benzin_pct": -0.17,
+    "benzin": 0.0,
     "diesel_marked": "amerikansk",
-    "diesel_kost": 6.349,
-    "diesel_pct": 3.38,
-    "diesel": 0.272,
+    "diesel_kost": 6.3058,
+    "diesel_pct": -0.23,
+    "diesel": 0.0,
     "kilde": "CNBC"
   },
-  "el": {
-    "dato": "2026-12-23",
-    "DK1": {
-      "gennemsnit": 1.092,
-      "billigst_start": 21,
-      "billigst_gennemsnit": 0.544,
-      "timer": [
-        1.372,
-        1.287,
-        1.239,
-        1.144,
-        1.111,
-        1.121,
-        1.254,
-        1.338,
-        1.358,
-        1.36,
-        1.298,
-        1.204,
-        1.128,
-        1.044,
-        1.036,
-        1.049,
-        1.107,
-        1.153,
-        1.154,
-        1.005,
-        0.815,
-        0.671,
-        0.601,
-        0.36
-      ]
-    },
-    "DK2": {
-      "gennemsnit": 1.102,
-      "billigst_start": 21,
-      "billigst_gennemsnit": 0.539,
-      "timer": [
-        1.373,
-        1.286,
-        1.239,
-        1.141,
-        1.109,
-        1.12,
-        1.269,
-        1.36,
-        1.356,
-        1.372,
-        1.323,
-        1.229,
-        1.149,
-        1.063,
-        1.052,
-        1.068,
-        1.128,
-        1.174,
-        1.162,
-        1.02,
-        0.829,
-        0.666,
-        0.591,
-        0.359
-      ]
-    }
-  },
+  "el": null,
   "el_idag": null,
-  "advarsler": [],
+  "advarsler": [
+    "Morgendagens elpriser er ikke offentliggjort endnu"
+  ],
   "kommende_afgift": null,
   "afgiftsdatoer": [
     "2026-12-01",
