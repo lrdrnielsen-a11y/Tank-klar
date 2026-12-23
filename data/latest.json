@@ -1,13 +1,13 @@
 {
   "demo": false,
-  "opdateret": "2026-12-23T01:43+01:00",
+  "opdateret": "2026-12-23T07:15+01:00",
   "idag": "2026-12-23",
   "imorgen": "2026-12-24",
   "braendstof": {
     "benzin": {
       "idag": 13.49,
-      "imorgen": 13.52,
-      "aendring": 0.03,
+      "imorgen": 13.51,
+      "aendring": 0.02,
       "anbefaling": "lige_meget",
       "kilde_idag": "stationerne",
       "metode": "brent",
@@ -31,8 +31,8 @@
     },
     "diesel": {
       "idag": 14.59,
-      "imorgen": 14.65,
-      "aendring": 0.06,
+      "imorgen": 14.63,
+      "aendring": 0.04,
       "anbefaling": "lige_meget",
       "kilde_idag": "stationerne",
       "metode": "margin",
@@ -60,72 +60,72 @@
       "navn": "OK",
       "benzin": 13.49,
       "diesel": 14.59,
-      "benzin_imorgen": 13.52,
-      "diesel_imorgen": 14.65
+      "benzin_imorgen": 13.51,
+      "diesel_imorgen": 14.63
     },
     {
       "navn": "F24",
       "benzin": 13.49,
       "diesel": 14.59,
-      "benzin_imorgen": 13.52,
-      "diesel_imorgen": 14.65
+      "benzin_imorgen": 13.51,
+      "diesel_imorgen": 14.63
     },
     {
       "navn": "Q8",
       "benzin": 13.59,
       "diesel": 14.69,
-      "benzin_imorgen": 13.62,
-      "diesel_imorgen": 14.75
+      "benzin_imorgen": 13.61,
+      "diesel_imorgen": 14.73
     },
     {
       "navn": "Shell",
       "benzin": 13.49,
       "diesel": 14.69,
-      "benzin_imorgen": 13.52,
-      "diesel_imorgen": 14.75
+      "benzin_imorgen": 13.51,
+      "diesel_imorgen": 14.73
     },
     {
       "navn": "OIL!",
       "benzin": 13.49,
       "diesel": 14.59,
-      "benzin_imorgen": 13.52,
-      "diesel_imorgen": 14.65
+      "benzin_imorgen": 13.51,
+      "diesel_imorgen": 14.63
     },
     {
       "navn": "Go'on",
       "benzin": 13.5,
       "diesel": 14.6,
-      "benzin_imorgen": 13.53,
-      "diesel_imorgen": 14.66
+      "benzin_imorgen": 13.52,
+      "diesel_imorgen": 14.64
     },
     {
       "navn": "Uno-X",
       "benzin": 13.5,
       "diesel": 14.6,
-      "benzin_imorgen": 13.53,
-      "diesel_imorgen": 14.66
+      "benzin_imorgen": 13.52,
+      "diesel_imorgen": 14.64
     },
     {
       "navn": "Circle K",
       "benzin": 13.59,
       "diesel": 14.69,
-      "benzin_imorgen": 13.62,
-      "diesel_imorgen": 14.75
+      "benzin_imorgen": 13.61,
+      "diesel_imorgen": 14.73
     }
   ],
   "kilde": "BenzinSignal (benzinsignal.dk/data)",
   "marked": {
-    "handlet_i_dag": false,
+    "handlet_i_dag": true,
     "usd_dkk": 6.9932,
-    "brent_usd": 93.9,
-    "brent_pct": 0.0,
-    "benzin_kost": 4.6169,
-    "benzin_pct": -0.17,
-    "benzin": 0.0,
+    "brent_usd": 92.94,
+    "brent_pct": -1.02,
+    "benzin_kost": 4.5805,
+    "benzin_pct": -0.95,
+    "benzin": -0.046,
     "diesel_marked": "amerikansk",
-    "diesel_kost": 6.3058,
-    "diesel_pct": -0.23,
-    "diesel": 0.0,
+    "diesel_kost": 6.2585,
+    "diesel_pct": -0.98,
+    "diesel": -0.065,
     "kilde": "CNBC"
   },
   "el": null,
