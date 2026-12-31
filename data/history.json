@@ -1009,5 +1009,22 @@
     "model_b_diesel": 14.22,
     "prognose_benzin": 13.5,
     "prognose_diesel": 14.17
+  },
+  {
+    "dato": "2026-12-31",
+    "endelig": false,
+    "el_DK1": null,
+    "el_DK2": null,
+    "benzin": 13.49,
+    "diesel": 14.19,
+    "kost_benzin": 4.4699,
+    "kost_diesel": 5.5678,
+    "kost_brent": 3.8617,
+    "model_a_benzin": 13.49,
+    "model_b_benzin": 13.46,
+    "model_a_diesel": 14.15,
+    "model_b_diesel": 14.22,
+    "prognose_benzin": 13.49,
+    "prognose_diesel": 14.15
   }
 ]
