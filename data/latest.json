@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "opdateret": "2027-01-01T13:15+01:00",
+  "opdateret": "2027-01-01T15:15+01:00",
   "idag": "2027-01-01",
   "imorgen": "2027-01-02",
   "braendstof": {
@@ -128,11 +128,73 @@
     "diesel": 0.0,
     "kilde": "CNBC"
   },
-  "el": null,
+  "el": {
+    "dato": "2027-01-02",
+    "DK1": {
+      "gennemsnit": 0.956,
+      "billigst_start": 4,
+      "billigst_gennemsnit": 0.622,
+      "timer": [
+        0.633,
+        0.673,
+        0.746,
+        0.733,
+        0.669,
+        0.613,
+        0.585,
+        0.733,
+        0.959,
+        1.109,
+        1.084,
+        1.01,
+        0.979,
+        0.893,
+        0.999,
+        1.121,
+        1.2,
+        1.263,
+        1.259,
+        1.259,
+        1.198,
+        1.121,
+        1.118,
+        0.992
+      ]
+    },
+    "DK2": {
+      "gennemsnit": 0.907,
+      "billigst_start": 4,
+      "billigst_gennemsnit": 0.563,
+      "timer": [
+        0.614,
+        0.594,
+        0.574,
+        0.569,
+        0.554,
+        0.566,
+        0.568,
+        0.715,
+        0.873,
+        0.926,
+        0.998,
+        0.962,
+        0.911,
+        0.877,
+        0.983,
+        1.121,
+        1.199,
+        1.258,
+        1.254,
+        1.254,
+        1.196,
+        1.113,
+        1.104,
+        0.977
+      ]
+    }
+  },
   "el_idag": null,
-  "advarsler": [
-    "Morgendagens elpriser er ikke offentliggjort endnu"
-  ],
+  "advarsler": [],
   "kommende_afgift": null,
   "afgiftsdatoer": [
     "2026-12-01",
