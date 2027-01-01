@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "opdateret": "2027-01-01T02:38+01:00",
+  "opdateret": "2027-01-01T07:15+01:00",
   "idag": "2027-01-01",
   "imorgen": "2027-01-02",
   "braendstof": {
@@ -107,10 +107,10 @@
     },
     {
       "navn": "Uno-X",
-      "benzin": 13.69,
-      "diesel": 14.37,
-      "benzin_imorgen": 13.71,
-      "diesel_imorgen": 14.42
+      "benzin": 13.7,
+      "diesel": 14.38,
+      "benzin_imorgen": 13.72,
+      "diesel_imorgen": 14.43
     }
   ],
   "kilde": "BenzinSignal (benzinsignal.dk/data)",
@@ -119,12 +119,12 @@
     "usd_dkk": 7.0625,
     "brent_usd": 90.15,
     "brent_pct": 6.91,
-    "benzin_kost": 4.6652,
-    "benzin_pct": 4.25,
+    "benzin_kost": 4.6751,
+    "benzin_pct": 3.97,
     "benzin": 0.0,
     "diesel_marked": "amerikansk",
-    "diesel_kost": 5.8408,
-    "diesel_pct": 4.79,
+    "diesel_kost": 5.8666,
+    "diesel_pct": 4.65,
     "diesel": 0.0,
     "kilde": "CNBC"
   },
